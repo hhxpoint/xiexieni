@@ -67,3 +67,16 @@
 - `tools/shot.mjs`：無頭 Chrome 截圖，先在 `tools/` 執行 `npm install`。範例 `node shot.mjs /tmp/demo demo.js`；腳本裡用 `play({stage:'3-1', at:200})` 快轉到指定位置。
 - `tools/fonts.py`：重做字型子集。
 - `tools/SPEC.md`：這次分工用的規格與介面約定。
+
+---
+
+## 番外《蟹蟹你》（2026-12-29 新增，獨立倉庫 hhxpoint/xiexieni）
+
+- **原則**：小螃蟹上岸後延伸五站海岸（11-1..11-5，第 11 章「蟹蟹你 · 海岸」），原作 50 關、10 海域、章魚王、無盡池 `CFG.ENDLESS`、原作鎖關一律不動。原作檔案只改 3 行唯讀匯出（`G.AUDIO_KIT`、`G.LOOK`、`G.WORLD_DECOR`）加 `index.html` 首頁文案與 script/link 標籤。
+- **新檔案與載入順序**：`xiexie.css` 接在 `</style>` 後；`js/xiexie.js` 在 `ui.js` 之後、`main.js` 之前（設定 `ZONES` 10–14、`LOOK`、`DECOR`、Kit、關卡，並包裝 `G.LAND` 與 `ui`）；`js/xiexie-main.js` 在 `main.js` 之後（包裝 `game.play`/`next`/`toTitle`、五站直達鈕、`window.XX`）。
+- **包裝鐵律**：
+  - `L_.build`/`L_.scatter` 借用 `z.profile`（`'beach'`/`'dusk'`）暫改 `z.id` 時，`finally` 只能還原**進入時記下的 `savedId`**，不可寫 `view.zone`（`origBuild` 內部會巢狀呼叫 `L_.scatter`）。自訂分支用 `view.zone` 判斷是哪一站。
+  - `game.toTitle` 必須同時換 `game.stage` 與 `game.newRun()` 並重鋪展示場景（`main.js` 首頁 `start()` 只是對現成 `game.run` 呼叫 `go()`）。
+  - 11-5 結算按鈕圖示取自 `#b-home1`（`#b-home2` 的 innerHTML 是空的），不要覆寫 `#w-stage`（會和原作 120ms 星星總和計時器打架）。
+- **E2E**：`node tests/e2e.mjs`（需 `tools/` 裡 `npm install`）。每組測試必須用獨立 `browser.createBrowserContext()`（localStorage 在同 origin 多 tab 間共用），裝置 `isMobile` viewport 必須在 `goto` 前設定（之後改會 reload），不要用長同步 GPU 循環避免觸發 `webglcontextrestored` reload。
+- 設計細節見 `docs/design.md`，授權與致謝見 `docs/attribution.md`（上游無 LICENSE，不可聲稱 MIT）。改中文文案後重跑 `python tools/fonts.py .`。

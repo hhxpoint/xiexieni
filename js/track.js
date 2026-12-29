@@ -82,6 +82,7 @@
     beach: { J: ['sandcastle', 'sandcastle', 'crate'], JJ: ['column', 'jetlow'], R: ['netbar'], RR: ['netbar', 'netbar', 'flyfish'], X: ['parasol', 'parasol', 'rock'] },
     dusk:  { J: ['cooler', 'cooler', 'crate'], JJ: ['column', 'jetlow'], R: ['bunting'], RR: ['bunting', 'bunting', 'flyfish'], X: ['icecart', 'icecart', 'anchor'] },
   };
+  G.LOOK = LOOK;
 
   /* 障礙排法。每格是一條車道：
      . 空　J 跳　R 滾　X 擋住　G 斷路　L 長障礙

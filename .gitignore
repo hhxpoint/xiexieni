@@ -2,3 +2,5 @@
 node_modules/
 tools/package-lock.json
 tools/fontsrc/
+
+tests/out/

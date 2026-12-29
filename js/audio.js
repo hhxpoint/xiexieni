@@ -92,6 +92,7 @@
     { vol: 0.64, swing: .12, lead: 'lute', alt: 'reed', talk: 1, harm: 'reed', comp: 'mar', off: [3, 6, 11, 14], bass: [[0, 0], [6, 7], [11, 7], [14, 0]], pad: 1,                                  // 夕陽碼頭：撥弦和骨笛慢慢聊，遠處有人在打祭典小鼓
       kick: 'X.....x...X.....', clap: '....x.......x...', shake: 'x.xxx.xxx.xxx.xx', far: 'X..xX.x.X.xxX.X.' },
   ];
+  G.AUDIO_KIT = KIT;
   // 狂潮：踩四拍的大鼓、反拍開鈸、八度跳的低音，主旋律上面疊一層高八度的鐘。頭目戰：低音一直往下一個根音的半音下方逼近。gain 把加層之後的響度拉回來
   const HOT = { gain: .92, kick: 'X...X...X...X...', clap: '....X.......X..x', open: '..X...X...X...X.', bass: [[0, 0], [2, 12], [4, 0], [6, 12], [8, 0], [10, 12], [12, 0], [14, 12]], twin: ['bell', 12, .55], spark: 1, drive: 1 };
   const FOE = { gain: .88, swing: 0, kick: 'X..X..X.X..X..X.', clap: '....X.......X..x', tom: '..x..x.x..x..xXX', tek: 'x.xxx.xxx.xxx.xx', bass: [[0, 0], [2, 0], [3, 0], [6, -1], [8, 0], [10, 0], [11, 0], [14]], stab: [0, 3, 6], drive: 1 };

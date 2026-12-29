@@ -22,6 +22,7 @@
       over: ['cage', 'cage', 'cage'], fish: ['#ffffff', '#cfe6ea', '#ffd9b0'], beasts: ['whale'], n: .8 },
     ...G.DECOR_MORE,                                   // 後四個海域的佈景在 models2.js
   };
+  G.WORLD_DECOR = DECOR;
 
   class World {
     constructor(renderer, opt) {
