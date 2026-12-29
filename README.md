@@ -7,7 +7,7 @@
 ## 立即遊玩
 
 - 線上版（完整個人網站介紹頁與遊戲）：<https://hhxpoint.github.io/games/xiexieni/>
-- 直接遊玩：<https://hhxpoint.github.io/play/xiexieni/>
+- 直接遊玩：<https://hhxpoint.github.io/play/xiexieni/>（可用 `?stage=11-5` 等參數直達任一站，如 `11-2` 鏡沙、`11-5` 藍眼淚海）
 - 本機執行：純靜態網頁、零打包、零外部依賴（Three.js r160 已收在 `lib/`）。直接用靜態伺服器開啟根目錄即可，例如：
   ```bash
   npx serve .

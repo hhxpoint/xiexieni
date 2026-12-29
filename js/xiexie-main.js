@@ -68,6 +68,7 @@
     game.draw();
   }
 
+  let quickJumpDone = false;
   game.toTitle = () => {
     origToTitle();
     const rec = recommended();
@@ -76,6 +77,11 @@
     stageTitleBackdrop();
     game.show(); game.ui.show('title');
     syncStops();
+    if (!quickJumpDone) {
+      quickJumpDone = true;
+      const q = new URLSearchParams(location.search).get('stage'), s = q && G.stage(q);
+      if (s && s.xx) setTimeout(() => { if (game.state === 'title') game.play(s); }, 80);
+    }
   };
 
   window.XX = Object.assign(G.XX || {}, {
