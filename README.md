@@ -1,49 +1,48 @@
-# 蟹蟹你 · 借壳逃生番外
+# 蟹蟹你
 
-寄居蟹上岸了。把《借壳逃生》的海岸线再往前延伸五站——从碎浪里冲上沙滩，跑过天空的镜子、金色的芒草浪、灯笼与夕阳的渔港，最后踩进会发光的蓝眼泪夜海。
-
-这是原作的海岸番外篇：**螃蟹、操作、物理、海底 10 区、原作 50 关、第 10 章章鱼王、无尽模式池与原作锁关规则全部原封不动**，只新增第 11 章「蟹蟹你 · 海岸」的 5 个海岸关卡与对应海岸生态。游戏名「蟹蟹你」取「谢谢你」的谐音，也是对原作作者的谢意。
+一款 3D 海岸跑酷游戏：主打**无尽跑酷 · 看你能跑多远**，沿途在 5 片海岸新景与海底奇境之间不断换景，冲击全服里程排行榜；另有五站海岸精选关卡（11-1..11-5）与 50 关闯关、章鱼王 Boss、每日挑战、壳铺与伙伴收集。
 
 ## 立即游玩
 
-- 线上版（完整个人网站介绍页与游戏）：<https://hhxpoint.github.io/games/xiexieni/>
-- 直接游玩：<https://hhxpoint.github.io/play/xiexieni/>（可用 `?stage=11-5` 等参数直达任一站，如 `11-2` 镜沙、`11-5` 蓝眼泪海）
-- 本机执行：纯静态网页、零打包、零外部依赖（Three.js r160 已收在 `lib/`）。直接用静态伺服器开启根目录即可，例如：
+- 介绍页：<https://hhxpoint.github.io/games/xiexieni/>
+- 直接游玩：<https://hhxpoint.github.io/play/xiexieni/>（支持 `?stage=11-5` 等参数直达指定海岸关）
+- 本机运行：纯静态网页、零构建步骤，Three.js r160 已内置于 `lib/`：
   ```bash
   npx serve .
   # 或 python -m http.server 8080
   ```
 
-## 新增的五站海岸（第 11 章）
+## 无尽跑酷与多变场景
 
-五站都可以从首页下方的五站胶囊（破浪／镜沙／椰影／夕港／蓝泪）直接进入，不必先打通原作 50 关；在关卡地图最下方的第 11 章也可以选关。过关星星会正常存进 localStorage（`jieke.v1`），但不会改动原作 `open` 进度或提前解锁原作关卡。
+- **核心指标是里程**：无尽模式不再以分数为主视觉，标题页主按钮「开始无尽奔跑」一键开跑，HUD 大字展示当前距离、个人最远距离、当前景观与下一片景观进度条。
+- **12 区循环换景池**（`js/config.js` 的 `CFG.ENDLESS`）：破浪浅滩(10) → 潮间镜沙(11) → 椰影金沙(12) → 金沙滩(8) → 冰晶峡(4) → 珊瑚街(0) → 夕照渔港(13) → 蓝眼泪海(14) → 水母星河(7) → 火山灶(5) → 龙宫城(6) → 夕阳码头(9)。
+- `CFG.ZONE_LEN = 480`：每约 480 米平滑过渡天空、雾、海水色与路面生态并弹出景观名提示；每跑完一圈循环里程圈数 +1。
+- 集字奖励改为「蟹蟹有你」（`G.WORD`），集满触发狂潮与珍珠奖励。
+- **里程排行榜**：小程序端接 `hhxpoint.me/couple-api/crab` 全服里程榜（按个人历史最远里程排名，同里程先达成者靠前），同时提供离线可用的本机历史 Top 10。
 
-| 关卡 | 名称 | 生态区 | 场景与美学 | 第三颗星条件（调校后） |
+## 五站海岸关卡（第 11 章）
+
+五站都可从首页海岸胶囊直接进入，不必先打通前面的关卡；过关星星存进 `localStorage`（键名 `jieke.v1`），不影响关卡地图原有解锁进度。
+
+| 关卡 | 名称 | 生态区 | 场景特色 | 第三颗星条件 |
 |---|---|---|---|---|
-| 11-1 | 破浪上岸 | `surf` 破浪浅滩 | 高饱和晴空蓝与青绿碎浪，沙滩起跑段冲破海浪上岸，海玻璃与冲浪板 | 无伤过关（`whole`） |
-| 11-2 | 潮间镜沙 | `tide` 潮间镜沙 | 整片潮间沙地反射天空（`uMirror` 镜面湿沙 + 水洼），海玻璃折射 | 连击 ×5 |
-| 11-3 | 椰影金沙 | `dune` 椰影金沙 | 金色沙丘、成浪摇曳的芒草与花簇、椰影与彩旗门 | 擦身而过 4 次 |
-| 11-4 | 夕照渔港 | `pier` 夕照渔港 | 日落橘紫渐层、渔网浮球与木桩、灯串与远处烟火，走 `dusk` 光影曲线 | 发动狂潮 2 次 |
-| 11-5 | 蓝眼泪海 | `glow` 蓝眼泪海 | 深夜蓝月海、青色发光浪线、萤光晶珊瑚、随步伐扩散的发光足迹与涟漪（`uBio` 夜光 Uniform） | 连击 ×6 |
+| 11-1 | 破浪上岸 | `surf` 破浪浅滩 | 晴空蓝与青绿碎浪、海玻璃与冲浪板 | 无伤过关 |
+| 11-2 | 潮间镜沙 | `tide` 潮间镜沙 | 镜面湿沙反射天空（`uMirror`）与水洼 | 连击 ×5 |
+| 11-3 | 椰影金沙 | `dune` 椰影金沙 | 金色沙丘、芒草花簇、椰影与彩旗门 | 擦身而过 4 次 |
+| 11-4 | 夕照渔港 | `pier` 夕照渔港 | 日落橘紫、渔网灯串与远处烟火（`uDusk`） | 发动狂潮 2 次 |
+| 11-5 | 蓝眼泪海 | `glow` 蓝眼泪海 | 蓝月夜海、发光浪线、萤光珊瑚与发光足迹（`uBio`） | 连击 ×6 |
 
-五站的长度、初末速度与坡度曲线（`v0/v1`、`h0/h1`）循序推进，并配了五套各自调性的即时合成配乐 Kit（延续原作 `audio.js` 的即时合成器，无任何音档）。
+## 操作
 
-## 操作与原作一致
-
-- `←` / `→` 或 `A` / `D`：左右转向／换道；`↑` / `W` / 空白键：跳跃；`↓` / `S`：滚动。
-- 手机：左右滑转向、上滑跳跃、下滑滚动（沿用原作滑动手势）。
+- `←` / `→` 或 `A` / `D`：左右转向／换道；`↑` / `W` / 空格：跳跃；`↓` / `S`：缩壳滚动。
+- 手机／小程序：左右滑换道转向、上滑跳跃、下滑滚动。
 - `Esc` 暂停／继续，`M` 静音。
-- 支援原作全部系统：壳铺、伙伴、帽子、任务、成就、每日挑战（每日挑战若抽到海岸新区也可正常游玩）、无尽模式（维持原作 10 区池，不塞入新区以保原作手感）。
 
-## 怎么做的（不改原作核心的扩充方式）
+## 代码结构
 
-- **仅 3 行原作程式改动**：在 `js/audio.js` 的 `KIT`、`js/track.js` 的 `LOOK`、`js/world.js` 的 `DECOR` 后各加一行唯读汇出（`G.AUDIO_KIT`、`G.LOOK`、`G.WORLD_DECOR`）。另外改动 `index.html` 标题／首页文案与载入两个新脚本和一个新 CSS。
-- **新逻辑全部收在两个外挂档**：
-  - `js/xiexie.js`：5 个新 `ZONES`（索引 10–14）、5 个 `LOOK`／`DECOR`、5 套音乐 Kit、5 个关卡资料、纯 `Build` 几何路边模型（海玻璃、镜池、芒草、花簇、发光石、晶珊瑚、生态拱门等）、`G.LAND` 包装（路面 `driftRoad`、撒布器 `scatter` 扩充、`uMirror`/`uBio`/`uDusk`  uniform 控制、脚印与粒子）、地图第 11 章与结算文案包装。
-  - `js/xiexie-main.js`：在 `main.js` 建立 `G.game` 后接管首页五站胶囊、`game.play` 对 `xx` 关卡的放行（原作 50 关仍走原锁关检查）、11-5 终点「回标题」、首页海岸展示背景（`stageTitleBackdrop`）与 `XX.manual()` 测试步进开关。
-- **借用原作岸景管线而非重写**：五个新区都设 `land: true` 与 `profile: 'beach' | 'dusk'`。呼叫原作 `L_.build` / `L_.scatter` 时暂时把 `z.id` 借给它们认得的 `'beach'` 或 `'dusk'`，`finally` 还原进入前的 `savedId`（支援 `origBuild` 内部巢状呼叫 `L_.scatter`），所以原作 `beach.js` 的潮汐、地形坡面、夕照光影可以原样复用，不会污染 `G.ZONES` 的 id 表。
-- **零 AI 点阵图**：所有新增模型与贴图均由程式几何（`G.paint.Build`）、Canvas 程序贴图与着色器产生，与原作美学一致。
-- 更完整的设计与着色器笔记见 [docs/design.md](docs/design.md)。
+- `js/xiexie.js`：5 个海岸 `ZONES`（索引 10–14）、`LOOK`／`DECOR`、5 套合成配乐 Kit、海岸关卡资料与 `G.LAND` 扩展。五个海岸区设 `land: true` 与 `profile: 'beach' | 'dusk'`，借用岸景管线时用 `try/finally` 还原进入前的 `savedId`。
+- `js/xiexie-main.js`：接管首页五站胶囊、11 章解锁放行、首页海岸背景与 `XX.manual()` 测试步进开关。
+- 所有模型与贴图均由 `G.paint.Build` 程序几何、Canvas 程序贴图与着色器生成，不使用外部 AI 点阵图。
 
 ## 测试
 
@@ -52,38 +51,33 @@ cd tools && npm install && cd ..
 node tests/e2e.mjs
 ```
 
-- 可用环境变数 `CHROME_PATH` 指定 Chrome／Edge 执行档（预设自动寻找常见安装路径）。
-- E2E 涵盖 7 组、全过程 0 `pageerror` / `console.error`：
-  1. 首页标题、五站直达、键盘换道／跳／滚／暂停／静音、原作 1-2 锁关未被破坏。
-  2. 地图第 11 章、11-1 完整自动驾驶过关 → 11-2 衔接 → reload 持久化 → 重玩，且原作 `open` 维持 0。
-  3. 11-5 完整过关出现「蟹蟹你！」，主按钮为回标题图示并回到 `蟹蟹你` 首页（不进无尽）。
-  4. 原作回归：1-1 海底（无海岸 uniform 残留）、9-1 原作金沙滩、10-5 章鱼王、无尽模式 10 区池、每日挑战（含抽到 `zone >= 10` 海岸区的日期），并验证 15 个 `G.ZONES` id 完全未被污染。
-  5. `lite: true` 轻量模式（无后制管线）渲染 11-5。
-  6. 手机直向 `390×844` 首页无水平溢出。
-  7. 手机横向 `844×390` 首页排版。
+- 可用环境变量 `CHROME_PATH` 指定 Chrome／Edge 可执行文件。
+- E2E 共 7 组、要求全程 0 `pageerror` / `console.error`，覆盖：首页与五站直达、11-1 自动驾驶过关与存档持久化、11-5 通关结算、50 关与章鱼王及无尽循环池回归、轻量模式、手机直向与横向布局。
 - 截图输出在 `tests/out/`（已 gitignore）。
-- 五关星等目标以原作自动驾驶 `BOT.tick` 在纯 `G.Run` 模拟中调校：五关皆 `won: true` 且三星 `judge` 全为 `true`（目标参数见 `js/xiexie.js` 的 `STAGE_DEF`）。
-- 若增改了含中文字的 `js/*.js` 或 `index.html`，请重跑 `python tools/fonts.py .` 更新字型子集（`fonts/` 为 Chiron GoRound TC OFL 字型子集）。
+- **改中文文案后必须重跑字体子集**：`python tools/fonts.py .`；小程序 WXML 的额外用字可追加文件路径，例如 `python tools/fonts.py . fonts path/to/play.wxml path/to/play.js`。
 
-## 微信小程序竖版分包（同步进「answer」项目）
+## 微信小程序竖版分包（`packageCrab`）
 
-本仓库同时提供把《蟹蟹你》以原生 `<canvas type="webgl">` 竖版页移植进现有微信小程序（一路向晚所在项目，分包目录 `packageCrab/`）的桥接层与构建脚本：
+通过 `mp/` 浏览器环境垫片 + `MpUI` 视图桥，让网页版核心玩法代码不改主结构地跑在小程序 `<canvas type="webgl">` 上：
 
-- `mp/dom-shim.js`：在小程序逻辑层补齐 `window` / `document` / `navigator` / `location` / `localStorage`（走 `wx.getStorageSync`）/ 2D 离屏画布（`wx.createOffscreenCanvas`）/ WebAudio（`wx.createWebAudioContext`）等最小 DOM 契约；真机 `location` 不可覆写时安全跳过。渲染必须走 WebGL2（自定义着色器使用 `textureSize`、`transpose`）。
-- `mp/mp-ui.js`：实现 `G.UI` 契约的视图桥 `MpUI`，把首页、HUD（10Hz 限频 + 脏键去重）、暂停、过关、失败、地图、壳铺、任务补丁推给小程序页面 `setData`（由 `globalThis.__xxUiSink` 转发），界面文案均为简体中文。
-- `mp/entry.js` + `tools/build-miniprogram.mjs`：入口与 esbuild 打包脚本（CJS、`es2017`、`legalComments: 'inline'` 保留 three.js 许可头），把运行时打成单文件 `packageCrab/engine/bundle.js`（约 1.14 MB，连同字体整个分包约 1.28 MB，远低于 2 MB 分包上限），同时复制简体子集字体 `game-900.woff2` 与 `OFL.txt`。
+- `mp/dom-shim.js`：补齐 `window` / `document` / `navigator` / `location` / `localStorage` / 2D 离屏画布 / WebAudio / `URLSearchParams` 等最小 DOM 契约，并处理小程序预置只读 `undefined` 全局属性。
+- `mp/mp-ui.js`：实现 `G.UI` 契约的 `MpUI`（构建时替换 `js/ui.js`），通过 `globalThis.__xxUiSink(patch)` 把界面补丁推给页面 `setData`。
+- `mp/entry.js` + `tools/build-miniprogram.mjs`：esbuild 打包为单文件 CJS `packageCrab/engine/bundle.js`，保留 three.js MIT 许可头、拒绝 `eval`/`new Function`、超 1750KB 报错；同时复制 `game-900.woff2` 与 `OFL.txt`。
+- **渲染上下文为 WebGL 1.0**（微信画布不支持 WebGL2）：构建脚本自动替换骨骼贴图采样为 `texture2D` 版本，着色器 `transpose` 已改为 GLSL 1.00 兼容写法；手机端走轻量模式（关闭后制与阴影）。
+
+构建与发布：
 
 ```bash
-# 默认输出到 ../_live/answer，也可用 --out 指定小程序项目根目录
-node tools/build-miniprogram.mjs
-node tools/build-miniprogram.mjs --out D:/path/to/miniprogram
+node tools/build-miniprogram.mjs --out D:/path/to/answer
+# 然后在小程序仓库运行守卫测试：
+# node tests/crab-play.test.js && node tests/profile-guard.test.js && node tests/dusk-canvas-query.test.js
 ```
 
-小程序页面侧（`packageCrab/pages/play/`）负责 WXML 遮罩层（统一用 `hidden` 切换、不销毁 canvas）、双通道 RAF 看门狗、`webgl2` 上下文创建与滑动手势转发；改动 `mp/` 或游戏逻辑后重跑构建脚本即可同步进小程序项目。
+移植细节与踩坑最佳实践见：
+- 本仓 [docs/miniprogram-best-practices.md](docs/miniprogram-best-practices.md)
+- 小程序仓 `docs/wechat-webgl-best-practices.md` 与 `docs/crab-port-notes.md`
 
-## 来源、致谢与授权说明
+## 许可说明
 
-- 原作：《借壳逃生》—— 作者 [fuzeliang1](https://github.com/fuzeliang1/-)（`https://github.com/fuzeliang1/-`）。
-- 开发基础：我的 fork [hhxpoint/-](https://github.com/hhxpoint/-)，番外独立为本仓库 [hhxpoint/xiexieni](https://github.com/hhxpoint/xiexieni)。
-- 字型：Chiron GoRound TC（SIL Open Font License 1.1，全文见 `fonts/OFL.txt`）。
-- **重要授权声明**：上游《借壳逃生》仓库未附带开源 LICENSE 档。本番外作为对原作的延伸与致谢而公开分享，并明确标注原作者；本仓库不宣称拥有上游程式码的著作权，也不将上游程式码以 MIT 等授权重新授权。如需转用原作部分，请先洽询原作者 `fuzeliang1`。详见 [docs/attribution.md](docs/attribution.md)。
+- 字体：Chiron GoRound TC 子集，采用 SIL Open Font License 1.1（全文见 `fonts/OFL.txt` 与 [docs/attribution.md](docs/attribution.md)）。
+- Three.js：r160（`lib/three.min.js`），MIT License，许可头随 `legalComments: 'inline'` 保留在小程序 bundle 中。

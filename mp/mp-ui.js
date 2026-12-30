@@ -47,7 +47,7 @@ class MpUI {
     this.save = {
       pearls: 0, owned: ['teapot'], sel: 'teapot', muted: false, stars: {}, bestStage: {},
       missions: [], up: {}, gift: null, next: '11-1', open: 0, pets: [], hats: [], total: {}, ach: [],
-      pet: '', hat: '', best: 0, runs: 0, starCount: 0,
+      pet: '', hat: '', best: 0, bestDist: 0, runs: 0, starCount: 0,
     };
     this.call = (k, ...a) => { if (this.on[k]) this.on[k](...a); };
   }
@@ -141,6 +141,7 @@ class MpUI {
       nextName: coastSt ? coastSt.name : '破浪上岸',
       bestText: num(v.best),
       hasBest: v.best > 0,
+      bestDistText: num(v.bestDist || 0) + ' m',
       gift: v.gift ? { pearlsText: '+' + num(v.gift.pearls), day: v.gift.day } : null,
       shopDot: affShell || affPet || affHat,
       questDot: Object.keys(G.UPGRADES).some(k => (v.up[k] || 0) < G.UP_MAX && G.upPrice(v.up[k] || 0) <= v.pearls),
@@ -174,10 +175,14 @@ class MpUI {
     const P = h.ride > 0 ? [{ type: 'ride', k: h.ride }, ...(h.pows || [])] : (h.pows || []);
     const letters = h.letters || null;
 
+    const zoneLen = (G.CFG && G.CFG.ZONE_LEN) || 480;
+    const zonePct = mode === 'endless' ? pct((((h.along || h.dist || 0) % zoneLen) + zoneLen) % zoneLen / zoneLen) : 0;
+
     const key = [
       Math.floor(h.score), Math.floor(h.dist), h.pearls, prog, boss ? boss.hp : -1, m, more,
       Math.round(g * 50), mode, shellType, h.hp, Math.round((h.dash || 0) * 30),
       danger * 20, fever > 0, P.map(p => p.type).join(','), letters ? letters.join('') : 'none', h.chests || 0,
+      Math.floor(h.bestDist || 0), h.zone || 0, mode === 'endless' ? zonePct : -1,
     ].join('|');
 
     const pows = P.map(p => ({
@@ -187,11 +192,20 @@ class MpUI {
       k: Math.round(p.k * 50) / 50,
     }));
     const letterOn = [0, 1, 2, 3].map(i => !!(letters && (letters[i] === true || Number(letters[i]) === 1)));
+    const endlessList = (G.CFG && G.CFG.ENDLESS) || [];
+    const zi = endlessList.indexOf(h.zone);
+    const zCur = mode === 'endless' && G.ZONES && G.ZONES[h.zone] ? G.ZONES[h.zone] : null;
+    const zNextIdx = zi >= 0 && endlessList.length ? endlessList[(zi + 1) % endlessList.length] : -1;
+    const zNext = mode === 'endless' && G.ZONES && G.ZONES[zNextIdx] ? G.ZONES[zNextIdx] : null;
 
     const hud = {
       scoreText: num(h.score),
       mode,
       distText: num(h.dist) + ' m',
+      bestDistText: num(h.bestDist || 0),
+      zoneName: zCur ? zCur.name : '',
+      nextZoneName: zNext ? zNext.name : '',
+      zonePct,
       progPct: prog,
       close: prog > 85,
       bossHp: boss ? boss.hp : 0,
@@ -559,6 +573,8 @@ class MpUI {
       multText: '×' + (r.topMult || 1),
       nearText: num(r.near),
       distText: num(r.dist) + ' m',
+      bestDistText: num(r.bestDist || 0),
+      isDistBest: !!r.isDistBest,
       far: !r.stage,
       prizeText: r.prize ? '+' + num(r.prize) : '',
       chests, chestTotal: (r.chests || []).reduce((a, c) => a + (c.pearls || 0), 0),
@@ -603,8 +619,9 @@ class MpUI {
     const over = {
       ...base,
       title: CAUSE[r.cause] || '被大浪卷走了',
-      idText: s ? (s.daily ? '每日挑战' : `${s.id} ${s.name}`) : '无尽模式',
+      idText: s ? (s.daily ? '每日挑战' : `${s.id} ${s.name}`) : '无尽海岸',
       hasStage: !!s,
+      isEndless: !s,
       isBoss: !!(s && s.boss),
       togoText: s ? (s.boss ? `章鱼王还剩 ${left} 格血` : `离终点还差 ${left} 米`) : '',
       togoPct: pct(Math.min(1, Math.max(0, 1 - left / len))),

@@ -1,6 +1,6 @@
 > 这是 2026-12-23 扩充时的分工规格，留作参考；介面约定以程式码为准。
 
-# 《借壳逃生》扩充：共同规格
+# 《蟹蟹你》扩充：共同规格
 专案：专案根目录 （纯静态网页，three.js r150+ 全域 THREE，非模组 script，直接开 index.html 就能玩；不是 git 专案，**绝对不要动别人负责的档案**）
 使用者的要求：「关卡可以增多点，并且奖励反馈增强，让人越玩越爽。玩法也可以增加」。
 现有品质很高（陶瓷、海洋、手作童趣的美术；文案是繁体中文、口语、不夸张）。新东西要像同一个人做的：同样的配色逻辑、材质、程式风格（紧凑、注解用繁体中文说明「为什么」）。
@@ -16,7 +16,7 @@
 ## 资料（run = G.game.run, seg = run.seg）
 - G.ZONES 八个海域：0 reef 1 wreck 2 night 3 bone 4 ice 5 vent 6 palace 7 bloom。
 - G.STAGES 40 关、G.CHAPTERS 8 章、G.goalText(goal)、G.POWERS、G.UPGRADES、G.WORD、G.SHELLS（8 种，新增 drum 太鼓、lamp 纸灯笼、ingot 金元宝）。
-- seg.items：{kind:'shell'|'power'|'letter'|'chest'|'ammo', type, s, x, y, got}。power 的 type = magnet/double/bubble/slow；letter = 'L0'..'L3'（借壳逃生）；chest = 'chest'；ammo = 'ammo'（海胆砲弹，捡到自动射向章鱼王）。
+- seg.items：{kind:'shell'|'power'|'letter'|'chest'|'ammo', type, s, x, y, got}。power 的 type = magnet/double/bubble/slow；letter = 'L0'..'L3'（蟹蟹有你）；chest = 'chest'；ammo = 'ammo'（海胆砲弹，捡到自动射向章鱼王）。
 - seg.pads：{type:'spring'|'surge', s, x, lane, used}。spring 水母弹床（圆的，直径约 2 公尺，贴地高 ≤ .5）；surge 加速水流（一条车道宽 2.2、长约 4 公尺的发光箭头水流，贴地）。
 - seg.pearls：{s,x,y,got,pull,big,fever}。**执行中会变长**（狂潮、过关时 push 新的进来）。big = 大珍珠，值 10 颗。
 - seg.goal：终点线在这一段的 s（只有最后一段有）。
@@ -44,7 +44,7 @@
 - `ui.setSave(save)`：save 会多出 stars:{'1-1':[true,false,true]}（每关曾拿过的星，布林阵列）、next:'1-3'（下一个没过的关卡 id；全破时是 null）、open:number（最远可玩的关卡 idx，≤ open 的都能玩）、bestStage:{'1-1':分数}、missions:[{text,have,n,prize}]×3、up:{magnet:0..5,double,bubble,slow,fever}、gift:{day:连续天数,pearls:数量}|null（有值＝今天还没领，在标题显示可领的礼物）。栏位可能缺，要有预设值。
 - `ui.intro(stage)`：开场卡片（关卡编号、名称、三个目标、news 新玩法说明），约 2.4 秒自动消失，不挡操作、不挡住路面中央下方；`ui.intro(null)` 立刻收掉。
 - `ui.hud(h)` 多收：mult, chain(0–1 倍率的剩余时间比例), gauge(0–1), fever(0–1 剩余比例，0=没发动), pows:[{type,k}](k=剩余比例), letters:[0/1×4]|null, goal:{have,len}|null（关卡进度条，剩多少公尺）, boss:{hp,max}|null, rate(目前总倍率), chests。
-- `ui.gain(text, kind)`：分数飞字（跟 pop 分开，靠近螃蟹的位置、快速上飘、可同时多个、有上限 6 个）；`ui.bang(text, sub, kind)`：画面中央的大字庆祝（「狂潮！」「×5」「借壳逃生！」「章鱼王倒下！」），kind = fever|combo|word|boss|goal；`ui.flash(color)`：全萤幕闪一下（淡，尊重 reduced-motion）；`ui.purse(n)`：珍珠数字弹一下。
+- `ui.gain(text, kind)`：分数飞字（跟 pop 分开，靠近螃蟹的位置、快速上飘、可同时多个、有上限 6 个）；`ui.bang(text, sub, kind)`：画面中央的大字庆祝（「狂潮！」「×5」「蟹蟹有你！」「章鱼王倒下！」），kind = fever|combo|word|boss|goal；`ui.flash(color)`：全萤幕闪一下（淡，尊重 reduced-motion）；`ui.purse(n)`：珍珠数字弹一下。
 - `ui.win(r)`：r={stage, score, isBest, best, dist, pearls, prize, total, stars:[b,b,b], old:[b,b,b], near, topMult, fevers, missions:[{text,n,was,have,prize,done}], chests:[{kind,pearls}], next:下一关 stage|null, newShell:null}。演出顺序：标题→星星一颗颗盖章（每颗呼叫 on.sfx('star',i)）→分数跳动（on.sfx('count')）→宝箱让玩家点开（不点 2 秒自动开；on.sfx('chestopen')）→任务进度条→按钮。任何时候再按一次就快转到底；按钮从一开始就能按（节奏不能拖慢想连玩的人），Enter／空白键＝下一关。
 - `ui.over(r)`（失败／无尽结束）r 多了：stage|null, togo（离终点还差几公尺，头目关是剩余血量）, len, topMult, fevers, missions, chests。关卡失败要显示「只差 xx 公尺」和进度条，主按钮是「再试一次」。
 - on.sfx(name, arg)：UI 要播音效时呼叫。

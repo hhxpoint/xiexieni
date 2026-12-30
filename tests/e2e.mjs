@@ -112,7 +112,7 @@ try {
     assert.equal(t.h1, '蟹蟹你'); assert.equal(t.spans, 3); assert.equal(t.nextAt, '11-1');
     assert.deepEqual(t.stops, ['11-1', '11-2', '11-3', '11-4', '11-5']);
     assert.equal(t.nStages, 55); assert.equal(t.orig50, true); assert.equal(t.chapters, 11); assert.equal(t.origNext, '1-1');
-    assert.match(t.sub, /番外/);
+    assert.match(t.sub, /无尽/);
     for (let i = 0; i < 120; i++) await p.evaluate(() => { G.game.tick(1 / 60); }); await p.evaluate(() => G.game.draw());
     await shot(p, 'e2e-title.png');
 
@@ -235,8 +235,8 @@ try {
     await sleep(60);
 
     await p.evaluate(() => { G.game.toTitle(); G.game.play(null); for (let i = 0; i < 400; i++) { BOT.tick(G.game.run, 1 / 60); G.game.tick(1 / 60); } G.game.draw(); });
-    r = await p.evaluate(() => ({ st: G.game.stage, state: G.game.state, zone: G.game.run.zone, endlessMax: Math.max(...G.CFG.ENDLESS) }));
-    assert.equal(r.st, null); assert.ok(r.zone <= 9, '无尽模式维持原作 10 区池');
+    r = await p.evaluate(() => ({ st: G.game.stage, state: G.game.state, zone: G.game.run.zone, inEndless: G.CFG.ENDLESS.includes(G.game.run.zone), endlessMax: Math.max(...G.CFG.ENDLESS) }));
+    assert.equal(r.st, null); assert.ok(r.inEndless, '无尽模式海域来自 CFG.ENDLESS'); assert.ok(r.endlessMax >= 14, '无尽池包含海岸新区');
     await sleep(60);
 
     const days = await p.evaluate(() => {
