@@ -481,6 +481,7 @@ class MpUI {
     patch.mapView = {
       chapters,
       curCh: chIdx,
+      curChAnchor: 'chap-' + chIdx,
       curChName: (G.CHAPTERS[chIdx] || G.CHAPTERS[0]).name,
       nodes,
       detail,
@@ -584,6 +585,8 @@ class MpUI {
       goals: (s.goals || []).map((g, i) => ({ text: G.goalText(g), on: !!got[i], had: !!old[i] })),
       nextLabel,
       nextShowArrow: !!next,
+      hasStage: !s.daily,
+      homeLabel: s && !s.daily ? '关卡地图' : '回标题',
       gold: n === 3 || isLast,
     };
     this.name = 'win';

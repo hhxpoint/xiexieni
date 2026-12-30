@@ -42,8 +42,8 @@
   - `js/xiexie.js`：5 个新 `ZONES`（索引 10–14）、5 个 `LOOK`／`DECOR`、5 套音乐 Kit、5 个关卡资料、纯 `Build` 几何路边模型（海玻璃、镜池、芒草、花簇、发光石、晶珊瑚、生态拱门等）、`G.LAND` 包装（路面 `driftRoad`、撒布器 `scatter` 扩充、`uMirror`/`uBio`/`uDusk`  uniform 控制、脚印与粒子）、地图第 11 章与结算文案包装。
   - `js/xiexie-main.js`：在 `main.js` 建立 `G.game` 后接管首页五站胶囊、`game.play` 对 `xx` 关卡的放行（原作 50 关仍走原锁关检查）、11-5 终点「回标题」、首页海岸展示背景（`stageTitleBackdrop`）与 `XX.manual()` 测试步进开关。
 - **借用原作岸景管线而非重写**：五个新区都设 `land: true` 与 `profile: 'beach' | 'dusk'`。呼叫原作 `L_.build` / `L_.scatter` 时暂时把 `z.id` 借给它们认得的 `'beach'` 或 `'dusk'`，`finally` 还原进入前的 `savedId`（支援 `origBuild` 内部巢状呼叫 `L_.scatter`），所以原作 `beach.js` 的潮汐、地形坡面、夕照光影可以原样复用，不会污染 `G.ZONES` 的 id 表。
-- **零 AI 点阵图**：所有新增模型与贴图均由程式几何（`G.paint.Build`）、Canvas 程序贴图与著色器产生，与原作美学一致。
-- 更完整的设计与著色器笔记见 [docs/design.md](docs/design.md)。
+- **零 AI 点阵图**：所有新增模型与贴图均由程式几何（`G.paint.Build`）、Canvas 程序贴图与着色器产生，与原作美学一致。
+- 更完整的设计与着色器笔记见 [docs/design.md](docs/design.md)。
 
 ## 测试
 

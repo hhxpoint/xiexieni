@@ -26,9 +26,9 @@
 
 ## 3. 渲染与后制管线接法
 
-- 完全沿用原作 Three.js r160 + `G.LAND` Uber `onBeforeCompile` 著色器 + HDR HalfFloat 后制（bloom）+ PMREM 环境贴图。没有另开渲染器或后制 pass。
+- 完全沿用原作 Three.js r160 + `G.LAND` Uber `onBeforeCompile` 着色器 + HDR HalfFloat 后制（bloom）+ PMREM 环境贴图。没有另开渲染器或后制 pass。
 - `L_.init` 包装：呼叫 `origInit` 后用 `extendShaders` 注入 `uMirror`（`G.XX.uMirror`）与 `uBio`（`G.XX.uBio`）uniform 分支；用 `driftRoad` 帮 `surf`、`tide`、`dune`、`glow` 注册 `L_.road.<id>` 路面材质，`pier` 直接共用 `L_.road.dusk`。`SegView.ground()`（`world.js:363`）会依 `this.zone`（字串 id）自动挑到对应路面材质。
-- `L_.warm` 包装：预先编译五区路面与自订模型材质，避免跑到半路才编译著色器造成卡顿（原作 `CLAUDE.md` 明列的规矩）。
+- `L_.warm` 包装：预先编译五区路面与自订模型材质，避免跑到半路才编译着色器造成卡顿（原作 `CLAUDE.md` 明列的规矩）。
 - 离开新区回到原作海底关卡时，`uBio` 与 `uMirror` 在 `L_.update` 中平滑衰减回 0；E2E 明确验证 1-1 海底两者 `< 0.01` 无残留。
 - `G.LOOK`（`track.js`）提供各新区的障碍图案外观映射，`G.WORLD_DECOR`（`world.js` `DECOR`）提供路边布景权重表（`side` / `over` 拱门 / 密度 `n`）。
 

@@ -3,7 +3,7 @@
 # 来源：github.com/chiron-fonts/chiron-go-round-tc 的 STATIC_TTF/ChironGoRoundTC-900H.ttf 与 -600SB.ttf
 import re, sys, glob, os, subprocess
 root = sys.argv[1]; src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fontsrc'); text = ''
-for f in glob.glob(root + '/js/*.js') + [root + '/index.html']:
+for f in glob.glob(root + '/js/*.js') + (glob.glob(root + '/mp/*.js') + glob.glob(root + '/mp/*.txt') if os.path.isdir(root + '/mp') else []) + [root + '/index.html']:
     t = open(f, encoding='utf8').read(); t = re.sub(r'/\*.*?\*/', '', t, flags=re.S); t = re.sub(r'<!--.*?-->', '', t, flags=re.S); t = re.sub(r'(^|[\s;{}),])//[^\n]*', r'\1', t); text += t
 chars = {c for c in text if ord(c) > 0x7e} | {chr(i) for i in range(0x20, 0x7f)} | set('，。！？：；「」、…×＋－·★☆')
 from fontTools.ttLib import TTFont
