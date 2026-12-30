@@ -1,82 +1,82 @@
-# 借殼逃生：專案文件與進度
+# 借壳逃生：专案文件与进度
 
-3D 三車道跑酷。寄居蟹背著借來的殼，趕在海水合起來之前往前跑。
-純靜態網頁，直接打開 `index.html` 就能玩。three.js 用全域 `THREE`，沒有打包工具。
+3D 三车道跑酷。寄居蟹背著借来的壳，赶在海水合起来之前往前跑。
+纯静态网页，直接打开 `index.html` 就能玩。three.js 用全域 `THREE`，没有打包工具。
 
-## 目前進度（2026-12-23）
+## 目前进度（2026-12-23）
 
-擴充完成，可以玩。50 關、10 個海域（最後兩個在沙灘和碼頭）、章魚王、狂潮、騎鯨魚、夥伴、帽子、成就、每日挑戰都已接好。字型已補齊（571 字）。首頁有一塊道具說明（`#tips`，`ui.js` 的 `buildTips()`）。
+扩充完成，可以玩。50 关、10 个海域（最后两个在沙滩和码头）、章鱼王、狂潮、骑鲸鱼、伙伴、帽子、成就、每日挑战都已接好。字型已补齐（571 字）。首页有一块道具说明（`#tips`，`ui.js` 的 `buildTips()`）。
 
-用無頭 Chrome 看過 1280x720、390x844、844x390 的主要畫面，並點過買夥伴、戴帽子、每日挑戰、過關、失敗。
+用无头 Chrome 看过 1280x720、390x844、844x390 的主要画面，并点过买伙伴、戴帽子、每日挑战、过关、失败。
 
-### 接下來要做
-1. 請真人試玩，照感覺調難度和珍珠價格（使用者說不用再做模擬測試）。
-2. 改完後更新 GitHub 就好。claude.ai 線上頁面已依使用者要求刪除（2026-12-23）。
+### 接下来要做
+1. 请真人试玩，照感觉调难度和珍珠价格（使用者说不用再做模拟测试）。
+2. 改完后更新 GitHub 就好。claude.ai 线上页面已依使用者要求删除（2026-12-23）。
 
-### 還沒確認
-- 加了鯨魚之後，50 關沒有重跑自動駕駛。鯨魚只用空的格子、用另一組亂數，照理不影響能不能過。
-- 真手機的流暢度、觸控、瀏海安全區；減少動態模式；聲音好不好聽。
-- 9-4 用腳本同時觸發狂潮和騎鯨魚時，音效出過一次「non-finite」錯誤，重跑 30 輪左右都沒再出現，原因不明。現在單一音效出錯只會略過那一聲，並在主控台留下「音效略過」。
+### 还没确认
+- 加了鲸鱼之后，50 关没有重跑自动驾驶。鲸鱼只用空的格子、用另一组乱数，照理不影响能不能过。
+- 真手机的流畅度、触控、浏海安全区；减少动态模式；声音好不好听。
+- 9-4 用脚本同时触发狂潮和骑鲸鱼时，音效出过一次「non-finite」错误，重跑 30 轮左右都没再出现，原因不明。现在单一音效出错只会略过那一声，并在主控台留下「音效略过」。
 
-## 玩法與數字
+## 玩法与数字
 
-- 10 章、每章 5 關，第 5 關是章魚王。第 1–8 章在海底，第 9 章金沙灘、第 10 章夕陽碼頭在岸上。另有無盡模式，十區輪流。
-- 每關三顆星：過關、撿夠珍珠、一個特別條件。過完一關才開下一關。
-- 新玩法：水母彈床、加速水流、踩河豚、滑動冰塊、章魚王觸手、海膽砲彈、四種道具、集字「借殼逃生」（跨局保留）、寶箱（關卡要過關才帶得回來）、三種新殼（太鼓、紙燈籠、金元寶）。
-- 騎鯨魚（第 2 章起）：踩上去飛 6 秒，左右移動撿空中珍珠，落地震碎障礙。
-- 夥伴 5 隻（`G.PETS`，各有能力）、帽子 8 頂（`G.HATS`，用珍珠買或用星星解鎖）、成就 20 個（`G.ACHIEVE`）、每日挑戰（`G.dailyStage`，每天一條路）。
-- 回饋：連擊倍率 ×1–×8；狂潮（集滿自動發動，無敵、一路撞碎、分數兩倍）；完美動作；命中停格；任務、升級、每日禮物。
-- 可調的數字都在 `config.js`，關卡表、任務、升級和獎金在 `meta.js`。
+- 10 章、每章 5 关，第 5 关是章鱼王。第 1–8 章在海底，第 9 章金沙滩、第 10 章夕阳码头在岸上。另有无尽模式，十区轮流。
+- 每关三颗星：过关、捡够珍珠、一个特别条件。过完一关才开下一关。
+- 新玩法：水母弹床、加速水流、踩河豚、滑动冰块、章鱼王触手、海胆砲弹、四种道具、集字「借壳逃生」（跨局保留）、宝箱（关卡要过关才带得回来）、三种新壳（太鼓、纸灯笼、金元宝）。
+- 骑鲸鱼（第 2 章起）：踩上去飞 6 秒，左右移动捡空中珍珠，落地震碎障碍。
+- 伙伴 5 只（`G.PETS`，各有能力）、帽子 8 顶（`G.HATS`，用珍珠买或用星星解锁）、成就 20 个（`G.ACHIEVE`）、每日挑战（`G.dailyStage`，每天一条路）。
+- 回馈：连击倍率 ×1–×8；狂潮（集满自动发动，无敌、一路撞碎、分数两倍）；完美动作；命中停格；任务、升级、每日礼物。
+- 可调的数字都在 `config.js`，关卡表、任务、升级和奖金在 `meta.js`。
 
-## 檔案
+## 档案
 
-| 檔案 | 內容 |
+| 档案 | 内容 |
 |---|---|
-| `config.js` | 所有可調數字、殼、道具、海域顏色（`land: true` 是沒有水牆的沙灘區） |
-| `meta.js` | 50 關、任務、升級、寶箱、每日禮物，只有資料和計算 |
-| `track.js` | 路線生成：障礙排法 `PATTERNS`、碰撞盒 `TYPES`、各海域障礙 `LOOK` |
-| `run.js` | 一局的規則。不碰畫面，只把事件丟進 `run.events` |
-| `main.js` | 流程、鏡頭、存檔；`react(e)` 把事件接到畫面、聲音、介面 |
-| `world.js` `sea.js` `crab.js` `post.js` | 場景、水、主角、後製 |
-| `fx.js` | 道具、章魚王、慶祝特效的模型 |
-| `models.js` `models2.js` `beach.js` | 原本的模型／後四個海域與新障礙／沙灘兩區 |
-| `audio.js` | 配樂與音效，全部即時合成，沒有音檔 |
+| `config.js` | 所有可调数字、壳、道具、海域颜色（`land: true` 是没有水墙的沙滩区） |
+| `meta.js` | 50 关、任务、升级、宝箱、每日礼物，只有资料和计算 |
+| `track.js` | 路线生成：障碍排法 `PATTERNS`、碰撞盒 `TYPES`、各海域障碍 `LOOK` |
+| `run.js` | 一局的规则。不碰画面，只把事件丢进 `run.events` |
+| `main.js` | 流程、镜头、存档；`react(e)` 把事件接到画面、声音、介面 |
+| `world.js` `sea.js` `crab.js` `post.js` | 场景、水、主角、后制 |
+| `fx.js` | 道具、章鱼王、庆祝特效的模型 |
+| `models.js` `models2.js` `beach.js` | 原本的模型／后四个海域与新障碍／沙滩两区 |
+| `audio.js` | 配乐与音效，全部即时合成，没有音档 |
 | `ui.js` | 所有 DOM |
 
-存檔在瀏覽器 localStorage 的 `jieke.v1`，舊存檔會自動併入。
+存档在浏览器 localStorage 的 `jieke.v1`，旧存档会自动并入。
 
-## 改東西時要知道
+## 改东西时要知道
 
-- **路線必須公平**：每關的種子固定（`stage.seed`）。改了 `track.js`，每關的珍珠數就會變，`meta.js` 的 `PEARLS`（第二顆星的目標，約為路上珍珠的六成，大珍珠算 10 顆）要重算，50 關也要重測。
-- 彈床落地前後不能有斷路（`noGap`）；狂潮、水流和過關後都算 `run.mighty`：撞碎障礙、踏過斷路、自動轉彎。
-- 新障礙要同時加在 `TYPES`、`LOOK` 和 `G.OB_VIEW`（畫法）。新海域要加 `ZONES`、`LOOK`、`G.DECOR_MORE`、`audio.js` 的 `KIT`，以及 `CFG.ENDLESS`。
-- `seg.pearls` 在途中會變長（狂潮、騎鯨魚、過關時）。
-- 事件的欄位不要叫 `t`，那是事件名稱。
-- 新效果要在 `warmFx()` 先顯示一次，讓著色器先編譯，否則跑到一半會頓。
-- 文案用繁體中文，簡短口語。
-- 少用標籤和說明文字，讓版面、圖示和動作自己說明（使用者要求）。例外：道具的作用要在首頁說明（也是使用者要求）。
+- **路线必须公平**：每关的种子固定（`stage.seed`）。改了 `track.js`，每关的珍珠数就会变，`meta.js` 的 `PEARLS`（第二颗星的目标，约为路上珍珠的六成，大珍珠算 10 颗）要重算，50 关也要重测。
+- 弹床落地前后不能有断路（`noGap`）；狂潮、水流和过关后都算 `run.mighty`：撞碎障碍、踏过断路、自动转弯。
+- 新障碍要同时加在 `TYPES`、`LOOK` 和 `G.OB_VIEW`（画法）。新海域要加 `ZONES`、`LOOK`、`G.DECOR_MORE`、`audio.js` 的 `KIT`，以及 `CFG.ENDLESS`。
+- `seg.pearls` 在途中会变长（狂潮、骑鲸鱼、过关时）。
+- 事件的栏位不要叫 `t`，那是事件名称。
+- 新效果要在 `warmFx()` 先显示一次，让著色器先编译，否则跑到一半会顿。
+- 文案用繁体中文，简短口语。
+- 少用标签和说明文字，让版面、图示和动作自己说明（使用者要求）。例外：道具的作用要在首页说明（也是使用者要求）。
 
 ### 字型
-`fonts/` 是子集，只含用到的字；缺的字會退回系統字型。原始字型是 Chiron GoRound TC（OFL 授權，GitHub `chiron-fonts/chiron-go-round-tc` 的 `STATIC_TTF`，900H 與 600SB）。掃描 `js/*.js` 與 `index.html`（去掉註解）用到的字，再用 `fontTools.subset` 輸出 `game-900.woff2`、`game-600.woff2`。
+`fonts/` 是子集，只含用到的字；缺的字会退回系统字型。原始字型是 Chiron GoRound TC（OFL 授权，GitHub `chiron-fonts/chiron-go-round-tc` 的 `STATIC_TTF`，900H 与 600SB）。扫描 `js/*.js` 与 `index.html`（去掉注解）用到的字，再用 `fontTools.subset` 输出 `game-900.woff2`、`game-600.woff2`。
 
-## 測試工具與舊版
+## 测试工具与旧版
 
-- 擴充前的完整舊版是 git 的第一筆提交。
-- `tools/bot-test.js`：自動駕駛測關卡。在 `tools/` 裡執行 `node bot-test.js "$PWD/../js" stages 0 50` 或 `endless 0 12`。
-- `tools/pearls.js`：重算並寫回 `PEARLS`，`node pearls.js "$PWD/../js"`。
-- `tools/shot.mjs`：無頭 Chrome 截圖，先在 `tools/` 執行 `npm install`。範例 `node shot.mjs /tmp/demo demo.js`；腳本裡用 `play({stage:'3-1', at:200})` 快轉到指定位置。
+- 扩充前的完整旧版是 git 的第一笔提交。
+- `tools/bot-test.js`：自动驾驶测关卡。在 `tools/` 里执行 `node bot-test.js "$PWD/../js" stages 0 50` 或 `endless 0 12`。
+- `tools/pearls.js`：重算并写回 `PEARLS`，`node pearls.js "$PWD/../js"`。
+- `tools/shot.mjs`：无头 Chrome 截图，先在 `tools/` 执行 `npm install`。范例 `node shot.mjs /tmp/demo demo.js`；脚本里用 `play({stage:'3-1', at:200})` 快转到指定位置。
 - `tools/fonts.py`：重做字型子集。
-- `tools/SPEC.md`：這次分工用的規格與介面約定。
+- `tools/SPEC.md`：这次分工用的规格与介面约定。
 
 ---
 
-## 番外《蟹蟹你》（2026-12-29 新增，獨立倉庫 hhxpoint/xiexieni）
+## 番外《蟹蟹你》（2026-12-29 新增，独立仓库 hhxpoint/xiexieni）
 
-- **原則**：小螃蟹上岸後延伸五站海岸（11-1..11-5，第 11 章「蟹蟹你 · 海岸」），原作 50 關、10 海域、章魚王、無盡池 `CFG.ENDLESS`、原作鎖關一律不動。原作檔案只改 3 行唯讀匯出（`G.AUDIO_KIT`、`G.LOOK`、`G.WORLD_DECOR`）加 `index.html` 首頁文案與 script/link 標籤。
-- **新檔案與載入順序**：`xiexie.css` 接在 `</style>` 後；`js/xiexie.js` 在 `ui.js` 之後、`main.js` 之前（設定 `ZONES` 10–14、`LOOK`、`DECOR`、Kit、關卡，並包裝 `G.LAND` 與 `ui`）；`js/xiexie-main.js` 在 `main.js` 之後（包裝 `game.play`/`next`/`toTitle`、五站直達鈕、`window.XX`）。
-- **包裝鐵律**：
-  - `L_.build`/`L_.scatter` 借用 `z.profile`（`'beach'`/`'dusk'`）暫改 `z.id` 時，`finally` 只能還原**進入時記下的 `savedId`**，不可寫 `view.zone`（`origBuild` 內部會巢狀呼叫 `L_.scatter`）。自訂分支用 `view.zone` 判斷是哪一站。
-  - `game.toTitle` 必須同時換 `game.stage` 與 `game.newRun()` 並重鋪展示場景（`main.js` 首頁 `start()` 只是對現成 `game.run` 呼叫 `go()`）。
-  - 11-5 結算按鈕圖示取自 `#b-home1`（`#b-home2` 的 innerHTML 是空的），不要覆寫 `#w-stage`（會和原作 120ms 星星總和計時器打架）。
-- **E2E**：`node tests/e2e.mjs`（需 `tools/` 裡 `npm install`）。每組測試必須用獨立 `browser.createBrowserContext()`（localStorage 在同 origin 多 tab 間共用），裝置 `isMobile` viewport 必須在 `goto` 前設定（之後改會 reload），不要用長同步 GPU 循環避免觸發 `webglcontextrestored` reload。
-- 設計細節見 `docs/design.md`，授權與致謝見 `docs/attribution.md`（上游無 LICENSE，不可聲稱 MIT）。改中文文案後重跑 `python tools/fonts.py .`。
+- **原则**：小螃蟹上岸后延伸五站海岸（11-1..11-5，第 11 章「蟹蟹你 · 海岸」），原作 50 关、10 海域、章鱼王、无尽池 `CFG.ENDLESS`、原作锁关一律不动。原作档案只改 3 行唯读汇出（`G.AUDIO_KIT`、`G.LOOK`、`G.WORLD_DECOR`）加 `index.html` 首页文案与 script/link 标签。
+- **新档案与载入顺序**：`xiexie.css` 接在 `</style>` 后；`js/xiexie.js` 在 `ui.js` 之后、`main.js` 之前（设定 `ZONES` 10–14、`LOOK`、`DECOR`、Kit、关卡，并包装 `G.LAND` 与 `ui`）；`js/xiexie-main.js` 在 `main.js` 之后（包装 `game.play`/`next`/`toTitle`、五站直达钮、`window.XX`）。
+- **包装铁律**：
+  - `L_.build`/`L_.scatter` 借用 `z.profile`（`'beach'`/`'dusk'`）暂改 `z.id` 时，`finally` 只能还原**进入时记下的 `savedId`**，不可写 `view.zone`（`origBuild` 内部会巢状呼叫 `L_.scatter`）。自订分支用 `view.zone` 判断是哪一站。
+  - `game.toTitle` 必须同时换 `game.stage` 与 `game.newRun()` 并重铺展示场景（`main.js` 首页 `start()` 只是对现成 `game.run` 呼叫 `go()`）。
+  - 11-5 结算按钮图示取自 `#b-home1`（`#b-home2` 的 innerHTML 是空的），不要覆写 `#w-stage`（会和原作 120ms 星星总和计时器打架）。
+- **E2E**：`node tests/e2e.mjs`（需 `tools/` 里 `npm install`）。每组测试必须用独立 `browser.createBrowserContext()`（localStorage 在同 origin 多 tab 间共用），装置 `isMobile` viewport 必须在 `goto` 前设定（之后改会 reload），不要用长同步 GPU 循环避免触发 `webglcontextrestored` reload。
+- 设计细节见 `docs/design.md`，授权与致谢见 `docs/attribution.md`（上游无 LICENSE，不可声称 MIT）。改中文文案后重跑 `python tools/fonts.py .`。

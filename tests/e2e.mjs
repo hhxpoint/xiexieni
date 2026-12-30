@@ -1,6 +1,6 @@
-// 蟹蟹你：真 Chrome 端到端回歸測試（含原作 50 關／沙灘／頭目／無盡／每日不受影響檢查）
-// 前置：先在 tools/ 執行 npm install（puppeteer-core）。
-// 用法：node tests/e2e.mjs   （可用 CHROME_PATH 指定 Chrome/Chromium 執行檔）
+// 蟹蟹你：真 Chrome 端到端回归测试（含原作 50 关／沙滩／头目／无尽／每日不受影响检查）
+// 前置：先在 tools/ 执行 npm install（puppeteer-core）。
+// 用法：node tests/e2e.mjs   （可用 CHROME_PATH 指定 Chrome/Chromium 执行档）
 import { createRequire } from 'module';
 import { pathToFileURL } from 'url';
 import http from 'http';
@@ -22,7 +22,7 @@ const candidates = [
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
 ].filter(Boolean);
 const executablePath = candidates.find(p => fs.existsSync(p));
-assert(executablePath, '找不到 Chrome，請設 CHROME_PATH');
+assert(executablePath, '找不到 Chrome，请设 CHROME_PATH');
 
 const outDir = path.join(root, 'tests', 'out');
 fs.mkdirSync(outDir, { recursive: true });
@@ -63,7 +63,7 @@ async function newSession({ viewport = { width: 1280, height: 720 }, save = null
   return page;
 }
 async function closeSession(page, name) {
-  assert.equal(page.__errs.length, 0, `${name} 發生瀏覽器錯誤：${page.__errs.join('\n')}`);
+  assert.equal(page.__errs.length, 0, `${name} 发生浏览器错误：${page.__errs.join('\n')}`);
   allErrors.push(...page.__errs);
   await page.close();
   if (page.__ctx) await page.__ctx.close();
@@ -99,7 +99,7 @@ async function tickUntilWin(page) {
 }
 
 try {
-  // 1. 標題、五站直達、鍵盤操作、暫停與靜音、原作鎖關不被破壞
+  // 1. 标题、五站直达、键盘操作、暂停与静音、原作锁关不被破坏
   {
     const p = await newSession();
     const t = await p.evaluate(() => ({
@@ -116,7 +116,7 @@ try {
     for (let i = 0; i < 120; i++) await p.evaluate(() => { G.game.tick(1 / 60); }); await p.evaluate(() => G.game.draw());
     await shot(p, 'e2e-title.png');
 
-    // 原作未過 1-1 時，原作 1-2 依然鎖住；五站可以直接玩
+    // 原作未过 1-1 时，原作 1-2 依然锁住；五站可以直接玩
     assert.equal(await p.evaluate(() => { G.game.play(G.stage('1-2')); return G.game.state; }), 'title');
     for (const [id, zoneId] of [['11-1', 'surf'], ['11-2', 'tide'], ['11-3', 'dune'], ['11-4', 'pier'], ['11-5', 'glow']]) {
       const r = await p.evaluate(id => {
@@ -128,7 +128,7 @@ try {
       await sleep(40);
     }
 
-    // 鍵盤左右跳滾、Esc 暫停恢復、M 靜音
+    // 键盘左右跳滚、Esc 暂停恢复、M 静音
     await p.evaluate(() => { XX.play('11-1'); for (let i = 0; i < 30; i++) G.game.tick(1 / 60); });
     const lane0 = await p.evaluate(() => G.game.run.lane);
     await key(p, 'ArrowLeft'); await p.evaluate(() => { for (let i = 0; i < 20; i++) G.game.tick(1 / 60); });
@@ -147,10 +147,10 @@ try {
     await key(p, 'KeyM');
     assert.equal(await p.evaluate(() => G.game.ui.save.muted), !m0);
     await key(p, 'KeyM');
-    await closeSession(p, '標題、五站直達、鍵盤控制、原作鎖關');
+    await closeSession(p, '标题、五站直达、键盘控制、原作锁关');
   }
 
-  // 2. 地圖第 11 章、11-1 完整過關→11-2 銜接→重玩→星星持久化且不開原作鎖
+  // 2. 地图第 11 章、11-1 完整过关→11-2 衔接→重玩→星星持久化且不开原作锁
   {
     const p = await newSession();
     await p.click('#b-map'); await sleep(120);
@@ -164,7 +164,7 @@ try {
     await p.click('#b-play'); await sleep(60);
     assert.equal(await p.evaluate(() => [G.game.state, G.game.stage.id, G.game.run.stage.id].join('/')), 'run/11-3/11-3');
 
-    // 從標題重來，完整跑 11-1
+    // 从标题重来，完整跑 11-1
     await p.evaluate(() => G.game.toTitle());
     await p.click('#b-start');
     assert.equal(await p.evaluate(() => [G.game.state, G.game.stage.id].join('/')), 'run/11-1');
@@ -173,10 +173,10 @@ try {
       title: document.getElementById('w-title').textContent, nextAria: document.getElementById('b-next').getAttribute('aria-label'),
       stars: G.game.result.stars, saved: JSON.parse(localStorage.getItem('jieke.v1')).stars['11-1'], origOpen: G.game.ui.save.open,
     }));
-    assert.equal(win1.title, '上岸了！'); assert.equal(win1.nextAria, '下一關 11-2'); assert.equal(win1.saved[0], true); assert.equal(win1.origOpen, 0);
+    assert.equal(win1.title, '上岸了！'); assert.equal(win1.nextAria, '下一关 11-2'); assert.equal(win1.saved[0], true); assert.equal(win1.origOpen, 0);
     await shot(p, 'e2e-win-11-1.png');
 
-    // 地圖節點畫出星星後重開頁面驗證持久化
+    // 地图节点画出星星后重开页面验证持久化
     await p.reload({ waitUntil: 'domcontentloaded' });
     await p.addScriptTag({ path: path.join(root, 'tools', 'bot.js') });
     await p.waitForFunction(() => window.G && G.game && G.game.state === 'title' && !document.getElementById('s-title').hidden, { timeout: 90000 });
@@ -188,30 +188,30 @@ try {
     await p.click('#b-pause'); await sleep(40);
     await p.click('#b-home1'); await sleep(80);
     assert.equal(await p.evaluate(() => G.game.state), 'title');
-    // 結算 11-2 畫面再玩一次（again）
+    // 结算 11-2 画面再玩一次（again）
     await p.evaluate(() => { const g = G.game; g.play(G.stage('11-2')); g.run.won = true; g.victory('goal'); });
     await p.evaluate(() => { const g = G.game; for (let j = 0; j < 200 && g.state === 'won'; j++) g.tick(1 / 60); });
     await sleep(200);
     await p.click('#b-again2'); await sleep(60);
     assert.equal(await p.evaluate(() => [G.game.state, G.game.stage.id, G.game.run.won].join('/')), 'run/11-2/false');
-    await closeSession(p, '地圖第 11 章、11-1 過關、星星持久化、原作 open 不變、下一關與重玩');
+    await closeSession(p, '地图第 11 章、11-1 过关、星星持久化、原作 open 不变、下一关与重玩');
   }
 
-  // 3. 11-5 最終站結算與回標題（不進入無盡）
+  // 3. 11-5 最终站结算与回标题（不进入无尽）
   {
     const p = await newSession();
     await p.evaluate(() => { G.game.play(G.stage('11-5')); });
     await tickUntilWin(p);
     const w = await p.evaluate(() => ({ title: document.getElementById('w-title').textContent, aria: document.getElementById('b-next').getAttribute('aria-label'), kids: document.getElementById('b-next').childElementCount, svg: document.querySelectorAll('#b-next svg').length }));
-    assert.equal(w.title, '蟹蟹你！'); assert.equal(w.aria, '回標題'); assert.ok(w.svg >= 1, '11-5 b-next 有 home 圖示');
+    assert.equal(w.title, '蟹蟹你！'); assert.equal(w.aria, '回标题'); assert.ok(w.svg >= 1, '11-5 b-next 有 home 图示');
     await shot(p, 'e2e-win-11-5.png');
     await p.click('#b-next'); await sleep(100);
     const home = await p.evaluate(() => ({ state: G.game.state, xx: G.game.stage.xx, h1: document.querySelector('h1').getAttribute('aria-label') }));
     assert.deepEqual(home, { state: 'title', xx: true, h1: '蟹蟹你' });
-    await closeSession(p, '11-5 終點「蟹蟹你！」與回標題');
+    await closeSession(p, '11-5 终点「蟹蟹你！」与回标题');
   }
 
-  // 4. 原作回歸：1-1 海底、9-1 原作金沙灘、10-5 章魚王、無盡模式、每日挑戰（含抽到新海岸區的日期）
+  // 4. 原作回归：1-1 海底、9-1 原作金沙滩、10-5 章鱼王、无尽模式、每日挑战（含抽到新海岸区的日期）
   {
     const fullStars = {};
     for (let c = 1; c <= 10; c++) for (let n = 1; n <= 5; n++) { const id = `${c}-${n}`; if (id !== '10-5') fullStars[id] = [true, false, false]; }
@@ -219,7 +219,7 @@ try {
 
     await p.evaluate(() => { G.game.play(G.stage('1-1')); for (let i = 0; i < 150; i++) { BOT.tick(G.game.run, 1 / 60); G.game.tick(1 / 60); } G.game.draw(); });
     let r = await p.evaluate(() => ({ id: G.game.stage.id, zid: G.ZONES[G.game.run.zone].id, szone: G.game.stage.zone, bio: G.XX.uBio.value, mir: G.XX.uMirror.value }));
-    assert.equal(r.id, '1-1'); assert.ok(r.szone < 10); assert.ok(r.bio < 0.01 && r.mir < 0.01, '海底關卡不殘留海岸 uniform');
+    assert.equal(r.id, '1-1'); assert.ok(r.szone < 10); assert.ok(r.bio < 0.01 && r.mir < 0.01, '海底关卡不残留海岸 uniform');
     await shot(p, 'e2e-orig-1-1.png');
     await sleep(60);
 
@@ -236,7 +236,7 @@ try {
 
     await p.evaluate(() => { G.game.toTitle(); G.game.play(null); for (let i = 0; i < 400; i++) { BOT.tick(G.game.run, 1 / 60); G.game.tick(1 / 60); } G.game.draw(); });
     r = await p.evaluate(() => ({ st: G.game.stage, state: G.game.state, zone: G.game.run.zone, endlessMax: Math.max(...G.CFG.ENDLESS) }));
-    assert.equal(r.st, null); assert.ok(r.zone <= 9, '無盡模式維持原作 10 區池');
+    assert.equal(r.st, null); assert.ok(r.zone <= 9, '无尽模式维持原作 10 区池');
     await sleep(60);
 
     const days = await p.evaluate(() => {
@@ -254,17 +254,17 @@ try {
       await sleep(60);
     }
     assert.deepEqual(await p.evaluate(() => G.ZONES.map(z => z.id)),
-      ['reef', 'wreck', 'night', 'bone', 'ice', 'vent', 'palace', 'bloom', 'beach', 'dusk', 'surf', 'tide', 'dune', 'pier', 'glow'], 'G.ZONES id 表不可被遊戲過程污染');
-    await closeSession(p, '原作海底／金沙灘／章魚王／無盡／每日挑戰回歸');
+      ['reef', 'wreck', 'night', 'bone', 'ice', 'vent', 'palace', 'bloom', 'beach', 'dusk', 'surf', 'tide', 'dune', 'pier', 'glow'], 'G.ZONES id 表不可被游戏过程污染');
+    await closeSession(p, '原作海底／金沙滩／章鱼王／无尽／每日挑战回归');
   }
 
-  // 5. 輕量模式（lite=true 不走後製）與手機三種版面
+  // 5. 轻量模式（lite=true 不走后制）与手机三种版面
   {
     const p = await newSession({ lite: true });
     assert.equal(await p.evaluate(() => G.game.post), null);
     await p.evaluate(() => { G.game.play(G.stage('11-5')); for (let i = 0; i < 120; i++) { BOT.tick(G.game.run, 1 / 60); G.game.tick(1 / 60); } G.game.draw(); });
     assert.equal(await p.evaluate(() => G.game.state), 'run');
-    await closeSession(p, '輕量模式 lite=true 11-5 渲染');
+    await closeSession(p, '轻量模式 lite=true 11-5 渲染');
   }
   {
     const p = await newSession({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 } });
@@ -273,14 +273,14 @@ try {
     await shot(p, 'e2e-mobile-title.png');
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     assert.equal(overflow, false);
-    await closeSession(p, '手機直向 390×844 標題版面');
+    await closeSession(p, '手机直向 390×844 标题版面');
   }
   {
     const p = await newSession({ viewport: { width: 844, height: 390, isMobile: true, hasTouch: true, deviceScaleFactor: 1 } });
     await p.evaluate(() => { for (let i = 0; i < 120; i++) G.game.tick(1 / 60); G.game.draw(); });
     await sleep(200);
     await shot(p, 'e2e-mobile-land-title.png');
-    await closeSession(p, '手機橫向 844×390 標題版面');
+    await closeSession(p, '手机横向 844×390 标题版面');
   }
 
   console.log(`\nALL E2E PASSED (${passed} groups), browser errors: ${allErrors.length}`);

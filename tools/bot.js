@@ -1,4 +1,4 @@
-// 自動駕駛：複製規則往前想像，挑最安全的操作。node 和瀏覽器都能用
+// 自动驾驶：复制规则往前想像，挑最安全的操作。node 和浏览器都能用
 globalThis.BOT = (() => {
   const A = [null, 'left', 'right', 'jump', 'roll'], STEP = 1 / 60;
   const bad = (c, b) => c.dead || c.shell !== b.shell || c.hp < b.hp || c.bump > b.bump + .5 || c.pow.bubble === 0 && b.pow.bubble > .1 && c.pow.bubble !== b.pow.bubble && c.inv > .8;

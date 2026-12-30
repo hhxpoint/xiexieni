@@ -1,4 +1,4 @@
-// 用法: node bot-test.js <專案 js 資料夾> stages|endless [從第幾關] [到第幾關] [無盡模式跑幾公尺]
+// 用法: node bot-test.js <专案 js 资料夹> stages|endless [从第几关] [到第几关] [无尽模式跑几公尺]
 const path = require('path'), dir = process.argv[2]; globalThis.G = {};
 for (const f of ['config', 'meta', 'track', 'run']) require(path.join(dir, f + '.js')); require('./bot.js');
 const mode = process.argv[3], from = +(process.argv[4] || 0), to = +(process.argv[5] || 40);
