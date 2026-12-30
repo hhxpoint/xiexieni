@@ -8,25 +8,24 @@ function installDom(opts) {
   const wxApi = typeof wx !== 'undefined' ? wx : null;
   const timers = new Set();
 
+  const winObj = {};
+  const mirror = (k, v) => { try { winObj[k] = v; } catch (e) {} };
   const setGlobal = (k, v) => {
-    if (k === 'location') {
-      try { Object.defineProperty(G, k, { value: v, writable: true, configurable: true }); return true; } catch (e) { return false; }
-    }
-    try { G[k] = v; return true; } catch (e) {}
-    try { Object.defineProperty(G, k, { value: v, writable: true, configurable: true }); return true; } catch (e) {}
-    return false;
+    mirror(k, v);
+    try { G[k] = v; } catch (e) {}
+    try { if (G[k] === v) return true; } catch (e) {}
+    try { Object.defineProperty(G, k, { value: v, writable: true, configurable: true }); } catch (e) {}
+    try { return G[k] === v; } catch (e) { return false; }
   };
+  winObj.window = winObj; winObj.self = winObj; winObj.top = winObj; winObj.parent = winObj;
 
   setGlobal('window', G);
   setGlobal('self', G);
   setGlobal('top', G);
   setGlobal('parent', G);
 
-  try { if (!G.navigator) setGlobal('navigator', {}); } catch (e) { setGlobal('navigator', { userAgent: 'MiniProgram' }); }
-  const nav = G.navigator || {};
-  try { nav.userAgent = nav.userAgent || 'MiniProgram'; } catch (e) {}
-  try { Object.defineProperty(nav, 'deviceMemory', { value: 2, configurable: true }); } catch (e) { try { nav.deviceMemory = 2; } catch (e2) {} }
-  try { nav.maxTouchPoints = 5; } catch (e) {}
+  const nav = { userAgent: 'MiniProgram', deviceMemory: 2, maxTouchPoints: 5, platform: 'devtools', language: 'zh-CN', hardwareConcurrency: 4 };
+  setGlobal('navigator', nav);
   try {
     nav.vibrate = p => {
       if (!wxApi || !wxApi.vibrateShort) return;
@@ -39,19 +38,43 @@ function installDom(opts) {
   setGlobal('innerWidth', W);
   setGlobal('innerHeight', H);
   setGlobal('devicePixelRatio', Math.min(2, opts.dpr || 1));
-  setGlobal('matchMedia', q => ({
+  const mm = q => ({
     matches: /pointer:\s*coarse/.test(q), media: String(q || ''), onchange: null,
     addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false; },
-  }));
-  setGlobal('location', {
+  });
+  setGlobal('matchMedia', mm);
+  const loc = {
     href: 'https://xiexieni.local/' + (opts.stage ? '?stage=' + encodeURIComponent(opts.stage) : ''),
     origin: 'https://xiexieni.local', protocol: 'https:', host: 'xiexieni.local', hostname: 'xiexieni.local',
     pathname: '/', search: opts.stage ? '?stage=' + encodeURIComponent(opts.stage) : '', hash: '',
     reload() {}, assign() {}, replace() {}, toString() { return this.href; },
-  });
+  };
+  setGlobal('location', loc);
+
+  class URLSearchParamsShim {
+    constructor(init) {
+      this._pairs = [];
+      if (typeof init === 'string') {
+        const s = init.replace(/^[?#]/, '');
+        if (s) for (const part of s.split('&')) {
+          if (!part) continue;
+          const i = part.indexOf('=');
+          const k = i < 0 ? part : part.slice(0, i), v = i < 0 ? '' : part.slice(i + 1);
+          this._pairs.push([decodeURIComponent(k.replace(/\+/g, ' ')), decodeURIComponent(v.replace(/\+/g, ' '))]);
+        }
+      } else if (init && typeof init === 'object') {
+        for (const k of Object.keys(init)) this._pairs.push([k, String(init[k])]);
+      }
+    }
+    get(k) { for (const p of this._pairs) if (p[0] === k) return p[1]; return null; }
+    has(k) { return this.get(k) !== null; }
+    append(k, v) { this._pairs.push([String(k), String(v)]); }
+    toString() { return this._pairs.map(p => encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1])).join('&'); }
+  }
+  setGlobal('URLSearchParams', URLSearchParamsShim);
 
   const memStore = Object.create(null);
-  setGlobal('localStorage', {
+  const lsObj = {
     getItem(k) {
       k = String(k);
       try {
@@ -72,17 +95,23 @@ function installDom(opts) {
       try { if (wxApi) wxApi.removeStorageSync(k); } catch (e) {}
     },
     clear() { for (const k of Object.keys(memStore)) delete memStore[k]; try { if (wxApi) wxApi.clearStorageSync(); } catch (e) {} },
-  });
+  };
+  setGlobal('localStorage', lsObj);
 
   if (!G.performance || typeof G.performance.now !== 'function') setGlobal('performance', { now: () => Date.now() });
-  setGlobal('requestAnimationFrame', fn => opts.raf(fn));
-  setGlobal('cancelAnimationFrame', id => opts.cancelRaf(id));
-  setGlobal('ResizeObserver', function () { return { observe() {}, unobserve() {}, disconnect() {} }; });
+  const rafFn = fn => opts.raf(fn);
+  const cancelRafFn = id => opts.cancelRaf(id);
+  const roFn = function () { return { observe() {}, unobserve() {}, disconnect() {} }; };
+  setGlobal('requestAnimationFrame', rafFn);
+  setGlobal('cancelAnimationFrame', cancelRafFn);
+  setGlobal('ResizeObserver', roFn);
 
   const winListeners = Object.create(null);
   const docListeners = Object.create(null);
-  setGlobal('addEventListener', (type, fn) => { (winListeners[type] = winListeners[type] || new Set()).add(fn); });
-  setGlobal('removeEventListener', (type, fn) => { if (winListeners[type]) winListeners[type].delete(fn); });
+  const winAdd = (type, fn) => { (winListeners[type] = winListeners[type] || new Set()).add(fn); };
+  const winRemove = (type, fn) => { if (winListeners[type]) winListeners[type].delete(fn); };
+  setGlobal('addEventListener', winAdd);
+  setGlobal('removeEventListener', winRemove);
 
   // ───────── WebAudio 包装 ─────────
   let wxAudio = null;
@@ -199,10 +228,11 @@ function installDom(opts) {
   }
 
   const audioAvailable = !!rawAudio();
+  let audioBufFn = null;
   if (audioAvailable) {
     setGlobal('AudioContext', WrappedAudioContext);
     setGlobal('webkitAudioContext', WrappedAudioContext);
-    setGlobal('AudioBuffer', function AudioBuffer(init) {
+    setGlobal('AudioBuffer', audioBufFn = function AudioBuffer(init) {
       const c = rawAudio();
       if (c) { try { return c.createBuffer(init.numberOfChannels || 1, init.length, init.sampleRate || 32000); } catch (e) {} }
       return new WrappedAudioContext().createBuffer(init.numberOfChannels || 1, init.length, init.sampleRate || 32000);
@@ -307,15 +337,18 @@ function installDom(opts) {
   appEl.contains = () => true;
   byId.set('app', appEl);
 
-  // 主 canvas 包装：原生节点拿绘图缓冲尺寸，样式/clientWidth 用 CSS 像素，getContext 固定返回已建好的 WebGL1
+  // 主 canvas 包装：原生节点拿绘图缓冲尺寸，样式/clientWidth 用 CSS 像素，getContext 按真实 GL 版本返回已建好的上下文
   const target = opts.canvas;
   const cvStyle = makeStyle();
   const cvListeners = Object.create(null);
+  let glIs2 = false;
+  try { glIs2 = !!(gl && gl.VERSION && /WebGL 2/i.test(String(gl.getParameter(gl.VERSION)))); } catch (e) { glIs2 = false; }
   const cv = {
     tagName: 'CANVAS', nodeName: 'CANVAS', clientWidth: W, clientHeight: H, offsetWidth: W, offsetHeight: H,
     style: cvStyle, dataset: {},
     getContext(type) {
-      if (type === 'webgl2' || type === 'webgl' || type === 'experimental-webgl' || type === 'webgl1') return gl;
+      if (type === 'webgl2') return glIs2 ? gl : null;
+      if (type === 'webgl' || type === 'experimental-webgl' || type === 'webgl1') return gl;
       return null;
     },
     addEventListener(t, fn) { (cvListeners[t] = cvListeners[t] || []).push(fn); },
@@ -379,6 +412,7 @@ function installDom(opts) {
 
   return {
     cv, appEl,
+    env: { window: winObj, document: documentObj, screen: screenObj, navigator: nav, localStorage: lsObj, location: loc, matchMedia: mm, innerWidth: W, innerHeight: H, devicePixelRatio: Math.min(2, opts.dpr || 1), requestAnimationFrame: rafFn, cancelAnimationFrame: cancelRafFn, ResizeObserver: roFn, addEventListener: winAdd, removeEventListener: winRemove, AudioContext: audioAvailable ? WrappedAudioContext : null, webkitAudioContext: audioAvailable ? WrappedAudioContext : null, AudioBuffer: audioBufFn, URLSearchParams: URLSearchParamsShim, glIs2 },
     pointer: {
       down(x, y, id) { firePointer('pointerdown', x, y, id); },
       move(x, y, id) { firePointer('pointermove', x, y, id); },

@@ -49,15 +49,26 @@ function readScript(name) {
   return `;(function(){\n${src}\n}).call(globalThis);`;
 }
 
+const skinGl1Lines = [
+  "  if (!env.glIs2 && globalThis.THREE) {",
+  "    const T = globalThis.THREE, sizeU = { value: 8 };",
+  "    T.ShaderChunk.skinning_pars_vertex = '#ifdef USE_SKINNING\\nuniform mat4 bindMatrix;\\nuniform mat4 bindMatrixInverse;\\nuniform highp sampler2D boneTexture;\\nuniform float xxBoneTexSize;\\nmat4 getBoneMatrix( const in float i ) {\\nfloat j = i * 4.0;\\nfloat x = mod(j, xxBoneTexSize);\\nfloat y = floor(j / xxBoneTexSize);\\nfloat inv = 1.0 / xxBoneTexSize;\\nvec4 v1 = texture2D(boneTexture, vec2(x + 0.5, y + 0.5) * inv);\\nvec4 v2 = texture2D(boneTexture, vec2(x + 1.5, y + 0.5) * inv);\\nvec4 v3 = texture2D(boneTexture, vec2(x + 2.5, y + 0.5) * inv);\\nvec4 v4 = texture2D(boneTexture, vec2(x + 3.5, y + 0.5) * inv);\\nreturn mat4(v1, v2, v3, v4);\\n}\\n#endif';",
+  "    const prevCompile = T.Material.prototype.onBeforeCompile;",
+  "    T.Material.prototype.onBeforeCompile = function (shader, renderer) { prevCompile.call(this, shader, renderer); if (shader.vertexShader && shader.vertexShader.indexOf('#include <skinning_pars_vertex>') !== -1) shader.uniforms.xxBoneTexSize = sizeU; };",
+  "    T.SkinnedMesh.prototype.onBeforeRender = function () { const s = this.skeleton; if (s && s.boneTexture && s.boneTexture.image) sizeU.value = s.boneTexture.image.width; };",
+  "  }",
+];
+
 const bodyLines = [
   'import { MpUI } from ' + JSON.stringify(path.join(root, 'mp/mp-ui.js').replace(/\\/g, '/')),
   'import { start } from ' + JSON.stringify(path.join(root, 'mp/entry.js').replace(/\\/g, '/')),
-  'function bootOriginals() {',
-  '  (function () {',
+  'function bootOriginals(env) {',
+  '  (function (window, document, screen, navigator, localStorage, location, matchMedia, innerWidth, innerHeight, devicePixelRatio, requestAnimationFrame, cancelAnimationFrame, ResizeObserver, addEventListener, removeEventListener, AudioContext, webkitAudioContext, AudioBuffer, URLSearchParams) {',
   '    var module = undefined, exports = undefined, define = undefined;',
   `    (${threeCode.trim().replace(/;+$/, '')}\n);`,
-  '  }).call(globalThis);',
+  ...skinGl1Lines,
   '  globalThis.G = globalThis.G || {};',
+  '  window.G = globalThis.G; window.THREE = globalThis.THREE;',
 ];
 
 for (const name of SCRIPTS) {
@@ -65,6 +76,7 @@ for (const name of SCRIPTS) {
   if (name === 'models2.js') bodyLines.push('G.models.icons = null;');
 }
 
+bodyLines.push('  }).call(globalThis, env.window, env.document, env.screen, env.navigator, env.localStorage, env.location, env.matchMedia, env.innerWidth, env.innerHeight, env.devicePixelRatio, env.requestAnimationFrame, env.cancelAnimationFrame, env.ResizeObserver, env.addEventListener, env.removeEventListener, env.AudioContext, env.webkitAudioContext, env.AudioBuffer, env.URLSearchParams);');
 bodyLines.push('}');
 bodyLines.push('function __xxCrabStart(opts) { return start(opts, bootOriginals); }');
 bodyLines.push('if (typeof GameGlobal !== "undefined") GameGlobal.__xxCrabStart = __xxCrabStart;');

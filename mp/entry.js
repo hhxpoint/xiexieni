@@ -24,13 +24,13 @@ export function start(opts, bootOriginals) {
 
   globalThis.G = {};
   const dom = installDom({ ...opts, raf, cancelRaf });
-  try { if (dom.loadFont && document) document.fonts = { load: () => dom.loadFont() }; } catch (e) {}
+  try { if (dom.loadFont && dom.env.document) dom.env.document.fonts = { load: () => dom.loadFont() }; } catch (e) {}
   globalThis.__xxUiSink = patch => {
     if (disposed || typeof opts.onUi !== 'function') return;
     opts.onUi(patch);
   };
 
-  bootOriginals();
+  bootOriginals(dom.env);
   const game = globalThis.G && globalThis.G.game;
   if (!game) throw new Error('游戏主程序没有启动');
 
